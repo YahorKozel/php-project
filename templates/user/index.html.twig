@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Użytkownicy{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-white fw-light m-0">Użytkownicy Systemu</h2>
+            <p class="text-muted small m-0">Zarządzanie dostępem</p>
+        </div>
+        <a href="{{ path('app_user_new') }}" class="btn btn-green shadow-sm"><i class="bi bi-person-plus-fill"></i> Nowy Użytkownik</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover table-custom align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Email / Login</th>
+                        <th>Nazwa (Imię)</th>
+                        <th>Rola</th>
+                        <th class="text-end pe-4">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td class="ps-4 text-muted font-monospace">{{ user.id }}</td>
+                        <td class="fw-bold text-white">{{ user.email }}</td>
+                        <td class="text-white">{{ user.displayName }}</td>
+                        <td>
+                            {% if 'ROLE_MANAGER' in user.roles %}
+                                <span class="badge bg-warning text-dark border border-warning">MANAGER</span>
+                            {% else %}
+                                <span class="badge bg-secondary border border-secondary">PRACOWNIK</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-sm btn-outline-secondary border-0 text-white" title="Edytuj">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                {% if user != app.user %}
+                                    <form method="post" action="{{ path('app_user_delete', {'id': user.id}) }}" onsubmit="return confirm('Czy na pewno usunąć tego użytkownika?');" style="display: inline-block;">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                                        <button class="btn btn-sm btn-outline-danger border-0"><i class="bi bi-trash3"></i></button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">Brak użytkowników</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

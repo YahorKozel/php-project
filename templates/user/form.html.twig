@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark border-bottom border-secondary py-3">
+                    <h5 class="text-white m-0 fw-light">{{ title }}</h5>
+                </div>
+                <div class="card-body p-4 bg-dark">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_row(form.email, {'attr': {'class': 'form-control bg-secondary text-white border-0'}}) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.displayName, {'attr': {'class': 'form-control bg-secondary text-white border-0'}}) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.plainPassword, {'attr': {'class': 'form-control bg-secondary text-white border-0'}}) }}
+                            {% if user.id %}
+                                <div class="form-text text-muted small">Wypełnij tylko jeśli chcesz zmienić hasło.</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-4 text-white">
+                            {{ form_row(form.roles, {'label_attr': {'class': 'text-green fw-bold'}}) }}
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">Anuluj</a>
+                            <button class="btn btn-green px-4"><i class="bi bi-save"></i> Zapisz</button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

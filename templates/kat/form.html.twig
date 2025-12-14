@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    {{ title }}
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_row(form.naz, {'attr': {'class': 'form-control form-control-lg'}}) }}
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ path('app_kat_index') }}" class="btn btn-outline-secondary">Wróć</a>
+                            <button class="btn btn-success"><i class="bi bi-save"></i> Zapisz</button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

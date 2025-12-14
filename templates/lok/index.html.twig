@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lokalizacje{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-geo-alt"></i> Lokalizacje (Biura)</h2>
+        <a href="{{ path('app_lok_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Dodaj</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Nazwa</th>
+                <th width="150">Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for lok in loks %}
+            <tr>
+                <td>{{ lok.id }}</td>
+                <td><strong>{{ lok.naz }}</strong></td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{{ path('app_lok_edit', {'id': lok.id}) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('app_lok_delete', {'id': lok.id}) }}" onsubmit="return confirm('Usunąć?');" style="display: inline-block;">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ lok.id) }}">
+                            <button class="btn btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3" class="text-center text-muted">Brak danych</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

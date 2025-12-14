@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lista Sprzętu{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-white fw-light m-0">Baza Sprzętu</h2>
+            <p class="text-muted small m-0">Zarządzanie zasobami IT</p>
+        </div>
+        <a href="{{ path('app_sprzet_new') }}" class="btn btn-green shadow-sm"><i class="bi bi-plus-lg"></i> Dodaj Sprzęt</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body p-2">
+            <form method="get" class="row g-2 align-items-center">
+                <div class="col">
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="q" value="{{ q }}" class="form-control bg-dark text-white border-secondary" placeholder="Szukaj po nazwie, numerze seryjnym...">
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-outline-light">Filtruj</button>
+                    {% if q %}<a href="{{ path('app_sprzet_index') }}" class="btn btn-link text-muted text-decoration-none"><i class="bi bi-x-lg"></i></a>{% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover table-custom align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Nazwa / Serial</th>
+                        <th>Kategoria</th>
+                        <th>Lokalizacja</th>
+                        <th>Status</th>
+                        <th>Wartość</th>
+                        <th class="text-end pe-4">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for s in lista %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold text-white">{{ s.naz }}</div>
+                            <div class="small text-muted font-monospace">{{ s.ser }}</div>
+                        </td>
+                        <td>{{ s.kat }}</td>
+                        <td>
+                            {% if s.lok %}
+                                <span class="d-inline-block text-truncate" style="max-width: 150px;">
+                                    <i class="bi bi-geo-alt text-secondary"></i> {{ s.lok }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if s.stat.value == 'nowe' %}
+                                <span class="text-success"><i class="bi bi-check-circle-fill"></i> Nowy</span>
+                            {% elseif s.stat.value == 'naprawa' %}
+                                <span class="text-danger"><i class="bi bi-exclamation-circle-fill"></i> Naprawa</span>
+                            {% else %}
+                                <span class="text-primary"><i class="bi bi-laptop"></i> W użyciu</span>
+                            {% endif %}
+                        </td>
+                        <td class="font-monospace">{{ s.cen }} zł</td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{{ path('app_sprzet_edit', {'id': s.id}) }}" class="btn btn-sm btn-outline-secondary border-0 text-white" title="Edytuj">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                
+                                {% if is_granted('ROLE_MANAGER') %}
+                                    <a href="{{ path('app_sprzet_del', {'id': s.id}) }}" class="btn btn-sm btn-outline-danger border-0" onclick="return confirm('Czy na pewno usunąć ten element?')" title="Usuń">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-folder2-open display-4 opacity-25"></i>
+                            <p class="mt-2">Brak wyników</p>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
